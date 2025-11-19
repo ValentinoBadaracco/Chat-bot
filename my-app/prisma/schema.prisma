@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ReadingListItem {
+  id            String   @id @default(cuid())
+  userId        String
+  bookId        String
+  bookTitle     String
+  bookAuthors   String   // Stored as JSON string
+  bookThumbnail String?
+  priority      String?  // 'high', 'medium', 'low'
+  notes         String?
+  addedAt       DateTime @default(now())
+
+  @@unique([userId, bookId])
+  @@index([userId])
+}
+
+model BookRead {
+  id            String   @id @default(cuid())
+  userId        String
+  bookId        String
+  bookTitle     String
+  bookAuthors   String   // Stored as JSON string
+  bookThumbnail String?
+  rating        Int?
+  review        String?
+  dateFinished  DateTime @default(now())
+
+  @@unique([userId, bookId])
+  @@index([userId])
+}
