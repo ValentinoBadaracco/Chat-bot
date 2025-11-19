@@ -1,19 +1,12 @@
 'use client'
 import { useChat } from "../hooks/useChat";
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import Message from "./Message";
+import Link from "next/link";
 
 export default function Chat() {
-  const { messages, loading, error, sendMessage } = useChat();
-  const [input, setInput] = useState('');
+  const { messages, loading, error, input, handleInputChange, handleSubmit } = useChat();
   const containerRef = useRef<HTMLDivElement | null>(null);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-    sendMessage(input);
-    setInput('');
-  };
 
   useEffect(() => {
     const el = containerRef.current;
@@ -25,8 +18,14 @@ export default function Chat() {
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
       <div className="w-full max-w-3xl mx-auto flex flex-col h-screen">
-        <header className="px-4 py-4 border-b bg-white">
-          <h1 className="text-lg font-semibold">Chatbot</h1>
+        <header className="px-4 py-4 border-b bg-white flex justify-between items-center">
+          <h1 className="text-lg font-semibold">📚 Book Advisor AI</h1>
+          <Link 
+            href="/profile" 
+            className="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+          >
+            Ver Mi Perfil
+          </Link>
         </header>
 
   <div ref={containerRef} className="flex-1 overflow-auto p-4 space-y-4 bg-white">
@@ -34,7 +33,7 @@ export default function Chat() {
             <div className="text-gray-400 text-center text-lg mt-8">¡Empieza la conversación!</div>
           )}
 
-          {messages.map((msg, idx) => (
+          {messages.map((msg: any, idx: number) => (
             <Message key={idx} message={msg} />
           ))}
 
@@ -49,7 +48,7 @@ export default function Chat() {
               aria-label="Escribe tu mensaje"
               type="text"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={handleInputChange}
               className="flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-300"
               disabled={loading}
             />
